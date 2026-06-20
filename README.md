@@ -1,58 +1,158 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sariel ERP
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Sariel ERP is a multi-tenant enterprise resource planning system built for organizations that need HR, payroll, project management, finance workflows, subscriptions, and tenant-specific document branding in one platform.
 
-## About Laravel
+The system is designed so each subscribed organization works in its own tenant context. Organization data, module access, branding assets, payroll documents, project records, and exported files are scoped to the active organization.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Core Capabilities
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Multi-tenant organization management
+- Platform Admin console for organizations, subscriptions, modules, billing, users, audit, and reports
+- Organization Admin branding controls
+- HRM employee records, departments, positions, contracts, leave, attendance, and timesheets
+- Payroll periods, payroll runs, payslips, allowances, deductions, statutory items, and reports
+- Employee self-service for payslips, leave, advances, timesheets, and profile details
+- Advance request and retirement workflow
+- Project Management for projects, donors, budgets, work plans, activities, risks/issues, deliverables, documents, indicators, and reports
+- Tenant-branded PDF/export documents
+- Role and permission based access control
+- Email MFA support
+- System backup and operational readiness tooling
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Tenant Branding
 
-## Learning Laravel
+Organization branding is controlled from the organization branding page. Admins can manage:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Organization name and contact details
+- Address, phone, email, and website
+- Main organization logo
+- Document header logo
+- Optional footer logo
+- Primary and secondary colors
+- Document footer text
+- Optional official stamp or signature image
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+Tenant documents use the organization branding, not Sariel ERP branding. Sariel ERP branding is reserved for platform-level screens such as login, subscriptions, billing, and the Platform Admin dashboard.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## Main Modules
 
-## Agentic Development
+### HRM
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Manages employee records, employment details, departments, positions, contracts, leave requests, attendance records, timesheets, HR reports, and employee documents.
+
+### Payroll
+
+Supports payroll periods, payroll runs, salary structures, earnings, deductions, statutory items, payslip generation, and PDF export. Payslips use the tenant branding and include employee details, earnings, deductions, net pay summary, approval/signature section, and footer notes.
+
+### Project Management
+
+Supports project portfolio operations, including:
+
+- Projects
+- Donors
+- Budgets
+- Work plans
+- Activities
+- Risks and issues
+- Deliverables
+- Documents
+- Indicators (M&E)
+- Financial reports
+- Project reports
+
+### Platform Administration
+
+Platform Admins manage organizations, subscription plans, module activation, users, security settings, backups, audit visibility, and platform reports.
+
+## Access Control
+
+The app uses role and permission checks to control what each user can see or modify. Project, HR, payroll, and branding records are scoped to the active organization. Employees can only view their own self-service records where applicable, while HR/Finance users can access records based on assigned permissions.
+
+## Technology Stack
+
+- PHP / Laravel
+- MySQL or compatible database
+- Blade views with AdminLTE UI
+- DOMPDF for PDF document export
+- Vite frontend assets
+- PHPUnit feature and unit tests
+
+## Local Setup
+
+1. Install PHP dependencies:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+2. Install frontend dependencies:
 
-## Contributing
+```bash
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. Copy the environment file:
 
-## Code of Conduct
+```bash
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+4. Configure database and mail settings in `.env`.
 
-## Security Vulnerabilities
+5. Generate the application key:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan key:generate
+```
 
-## License
+6. Run migrations and seeders:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate --seed
+```
+
+7. Link public storage for uploaded logos and documents:
+
+```bash
+php artisan storage:link
+```
+
+8. Build frontend assets:
+
+```bash
+npm run build
+```
+
+9. Start the application:
+
+```bash
+php artisan serve
+```
+
+## Useful Commands
+
+Run tests:
+
+```bash
+php artisan test
+```
+
+Clear Laravel caches:
+
+```bash
+php artisan optimize:clear
+```
+
+Create a platform super admin, if configured in the app command:
+
+```bash
+php artisan platform:create-super-admin admin@example.com
+```
+
+## Repository Notes
+
+Do not commit `.env`, generated cache files, uploaded private files, or dependency folders such as `vendor` and `node_modules`. Use `.env.example` for safe environment defaults.
+
+## Status
+
+Sariel ERP is under active development. Current work focuses on tenant branding, payroll document generation, module subscription controls, and full CRUD management across the Project Management module.
